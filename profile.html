@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflex - Profile</title>
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <a href="browser.html">
+        <img src="https://static.vecteezy.com/system/resources/previews/017/396/804/non_2x/netflix-mobile-application-logo-free-png.png" alt="Netflex Logo" class="logo" class="logo" alt="Netflex Logo">
+    </a>
+
+    <nav>
+
+        <a href="browser.html">Home</a>
+
+        <a href="search.html">Search</a>
+
+        <a href="mylist.html">My List</a>
+
+        <a href="profile.html" class="active">Profile</a>
+
+    </nav>
+
+</header>
+
+<!-- ================= PROFILE ================= -->
+
+<section class="profile-container">
+
+    <div class="profile-card">
+
+        <img src="images/profile.png" class="profile-image">
+
+        <h1 id="username">Guest User</h1>
+
+        <p id="email">guest@email.com</p>
+
+        <div class="info-box">
+
+            <div class="info">
+
+                <h3>Movies in My List</h3>
+
+                <p id="movieCount">0</p>
+
+            </div>
+
+            <div class="info">
+
+                <h3>Membership</h3>
+
+                <p>Premium</p>
+
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button id="changePassword">
+                🔒 Change Password
+            </button>
+
+            <button id="logout">
+                🚪 Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SETTINGS ================= -->
+
+<section class="settings">
+
+    <h2>Account Settings</h2>
+
+    <div class="setting">
+
+        <label>Language</label>
+
+        <select>
+
+            <option>English</option>
+
+            <option>Hindi</option>
+
+            <option>Spanish</option>
+
+            <option>French</option>
+
+        </select>
+
+    </div>
+
+    <div class="setting">
+
+        <label>Video Quality</label>
+
+        <select>
+
+            <option>Auto</option>
+
+            <option>Low</option>
+
+            <option>Medium</option>
+
+            <option selected>High</option>
+
+        </select>
+
+    </div>
+
+    <div class="setting">
+
+        <label>Autoplay Next Episode</label>
+
+        <input type="checkbox" checked>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>© 2026 Netflex Clone</p>
+
+</footer>
+
+<script src="profile.js"></script>
+
+</body>
+</html>

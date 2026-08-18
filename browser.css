@@ -1,0 +1,610 @@
+/* =====================================
+   NETFLEX BROWSER PAGE
+===================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#141414;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 60px;
+    background:linear-gradient(to bottom,
+    rgba(0,0,0,0.9),
+    rgba(0,0,0,0));
+    z-index:1000;
+}
+
+.left-nav{
+    display:flex;
+    align-items:center;
+}
+
+.logo{
+    width:140px;
+    margin-right:40px;
+    cursor:pointer;
+}
+
+.left-nav ul{
+    display:flex;
+    list-style:none;
+}
+
+.left-nav ul li{
+    margin-right:25px;
+}
+
+.left-nav ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-size:15px;
+    transition:.3s;
+}
+
+.left-nav ul li a:hover,
+.left-nav ul li a.active{
+    color:#b3b3b3;
+}
+
+/* =====================================
+   RIGHT NAV
+===================================== */
+
+.right-nav{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+#searchBox{
+    width:220px;
+    padding:10px 15px;
+    background:#111;
+    border:1px solid #444;
+    color:white;
+    border-radius:4px;
+    outline:none;
+}
+
+#searchBox::placeholder{
+    color:#999;
+}
+
+.right-nav button{
+    background:#e50914;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.right-nav button:hover{
+    background:#c11119;
+}
+
+/* =====================================
+   PROFILE
+===================================== */
+
+.profile{
+    position:relative;
+    cursor:pointer;
+}
+
+.profile-pic{
+    width:40px;
+    height:40px;
+    border-radius:5px;
+}
+
+.dropdown{
+    position:absolute;
+    top:55px;
+    right:0;
+    width:180px;
+    background:#181818;
+    display:none;
+    flex-direction:column;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.dropdown a{
+    color:white;
+    text-decoration:none;
+    padding:15px;
+    transition:.3s;
+}
+
+.dropdown a:hover{
+    background:#333;
+}
+
+.profile:hover .dropdown{
+    display:flex;
+}
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(to top,
+    #141414 5%,
+    transparent 60%),
+    url("images/banner.jpg");
+
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+}
+
+.hero-overlay{
+    width:100%;
+    padding-left:70px;
+}
+
+.hero-content{
+    width:600px;
+}
+
+.hero-content h1{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:20px;
+    line-height:1.6;
+    margin-bottom:30px;
+    color:#ddd;
+}
+
+/* =====================================
+   HERO BUTTONS
+===================================== */
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+}
+
+.play-btn{
+    background:#fff;
+    color:#000;
+    border:none;
+    padding:14px 35px;
+    font-size:18px;
+    font-weight:bold;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.play-btn:hover{
+    background:#e6e6e6;
+    transform:scale(1.05);
+}
+
+.info-btn{
+    background:rgba(109,109,110,0.7);
+    color:#fff;
+    border:none;
+    padding:14px 35px;
+    font-size:18px;
+    font-weight:bold;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.info-btn:hover{
+    background:rgba(109,109,110,0.9);
+    transform:scale(1.05);
+}
+
+/* =====================================
+   MOVIE SECTION
+===================================== */
+
+.movies{
+    padding:20px 60px;
+    margin-top:20px;
+}
+
+.movies h2{
+    font-size:28px;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+/* =====================================
+   MOVIE ROW
+===================================== */
+
+.movie-row{
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-behavior:smooth;
+    padding-bottom:10px;
+}
+
+.movie-row::-webkit-scrollbar{
+    display:none;
+}
+
+/* =====================================
+   MOVIE CARD
+===================================== */
+
+.movie-card{
+    flex:0 0 auto;
+    width:220px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.movie-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:8px;
+    transition:0.4s;
+}
+
+.movie-card:hover{
+    transform:scale(1.12);
+    z-index:10;
+}
+
+.movie-card:hover img{
+    box-shadow:0 10px 30px rgba(0,0,0,0.8);
+}
+
+/* =====================================
+   MOVIE TITLE (Optional)
+===================================== */
+
+.movie-card h3{
+    margin-top:10px;
+    text-align:center;
+    font-size:16px;
+    color:#fff;
+}
+
+/* =====================================
+   HOVER EFFECT
+===================================== */
+
+.movie-card::after{
+    content:"▶ Play";
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(0,0,0,0.7);
+    color:#fff;
+    padding:10px 18px;
+    border-radius:5px;
+    opacity:0;
+    transition:0.3s;
+    pointer-events:none;
+}
+
+.movie-card{
+    position:relative;
+}
+
+.movie-card:hover::after{
+    opacity:1;
+}
+
+/* =====================================
+   SECTION SPACING
+===================================== */
+
+.movies + .movies{
+    margin-top:30px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer{
+    margin-top:60px;
+    padding:50px 60px;
+    background:#111;
+    color:#808080;
+}
+
+footer p{
+    margin-bottom:20px;
+    font-size:15px;
+}
+
+.footer-links{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.footer-links a{
+    color:#808080;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:#fff;
+    text-decoration:underline;
+}
+
+.copyright{
+    margin-top:20px;
+    color:#666;
+    font-size:14px;
+}
+
+/* =====================================
+   SEARCH BOX EFFECT
+===================================== */
+
+#searchBox{
+    transition:.3s;
+}
+
+#searchBox:focus{
+    border:1px solid #fff;
+    background:#222;
+    width:260px;
+}
+
+/* =====================================
+   PROFILE ANIMATION
+===================================== */
+
+.dropdown{
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(15px);
+    transition:.3s;
+}
+
+.profile:hover .dropdown{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar{
+    width:8px;
+    height:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#444;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#666;
+}
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media(max-width:992px){
+
+header{
+    padding:0 25px;
+}
+
+.logo{
+    width:110px;
+    margin-right:20px;
+}
+
+.left-nav ul li{
+    margin-right:15px;
+}
+
+.left-nav ul li a{
+    font-size:14px;
+}
+
+.hero-content{
+    width:500px;
+}
+
+.hero-content h1{
+    font-size:50px;
+}
+
+.hero-content p{
+    font-size:18px;
+}
+
+.movie-card{
+    width:180px;
+}
+
+.movie-card img{
+    height:260px;
+}
+
+.footer-links{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+/* =====================================
+   RESPONSIVE - MOBILE
+===================================== */
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    height:auto;
+    padding:15px;
+}
+
+.left-nav{
+    flex-direction:column;
+}
+
+.left-nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:15px;
+}
+
+.left-nav ul li{
+    margin:8px;
+}
+
+.right-nav{
+    margin-top:15px;
+    width:100%;
+    justify-content:center;
+}
+
+#searchBox{
+    width:170px;
+}
+
+.hero{
+    height:75vh;
+}
+
+.hero-overlay{
+    padding:25px;
+}
+
+.hero-content{
+    width:100%;
+}
+
+.hero-content h1{
+    font-size:38px;
+}
+
+.hero-content p{
+    font-size:16px;
+}
+
+.hero-buttons{
+    flex-direction:column;
+}
+
+.play-btn,
+.info-btn{
+    width:220px;
+}
+
+.movies{
+    padding:20px;
+}
+
+.movies h2{
+    font-size:22px;
+}
+
+.movie-card{
+    width:150px;
+}
+
+.movie-card img{
+    height:220px;
+}
+
+.footer-links{
+    grid-template-columns:1fr;
+}
+
+footer{
+    padding:40px 20px;
+}
+
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media(max-width:480px){
+
+.logo{
+    width:100px;
+}
+
+.hero-content h1{
+    font-size:30px;
+}
+
+.hero-content p{
+    font-size:14px;
+}
+
+.play-btn,
+.info-btn{
+    width:180px;
+    padding:12px;
+    font-size:15px;
+}
+
+.movie-card{
+    width:120px;
+}
+
+.movie-card img{
+    height:180px;
+}
+
+#searchBox{
+    width:140px;
+}
+
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflex - Sign Up</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="background">
+
+        <!-- Header -->
+
+        <header>
+
+            <a href="index.html">
+                <img src="https://static.vecteezy.com/system/resources/previews/017/396/804/non_2x/netflix-mobile-application-logo-free-png.png" alt="Netflex Logo" class="logo" alt="Netflex Logo" class="logo">
+            </a>
+
+        </header>
+
+        <!-- Signup Form -->
+
+        <div class="login-container">
+
+            <form id="signupForm">
+
+                <h1>Create Account</h1>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm Password"
+                    required
+                >
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+                <p class="signup">
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Sign In
+                    </a>
+
+                </p>
+
+                <small>
+                    By creating an account, you agree to our Terms of Use and Privacy Policy.
+                </small>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const signupForm = document.getElementById("signupForm");
+
+        signupForm.addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirm = document.getElementById("confirmPassword").value;
+
+            if(name==="" || email==="" || password===""){
+                alert("Please fill all fields.");
+                return;
+            }
+
+            if(password !== confirm){
+                alert("Passwords do not match.");
+                return;
+            }
+
+            localStorage.setItem("netflexName", name);
+            localStorage.setItem("netflexUser", email);
+            localStorage.setItem("netflexPassword", password);
+
+            alert("Account Created Successfully!");
+
+            window.location.href="login.html";
+
+        });
+
+    </script>
+
+</body>
+</html>
